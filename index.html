@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreemKleen | High-End Concierge & Luxury Service</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0B0B0E;
+      color: #E2E8F0;
+    }
+    .font-serif-title { font-family: 'Cinzel', serif; }
+    
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 50%, #AA7C11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Plate Background Themes */
+    .theme-rose-marble {
+      background: radial-gradient(circle, rgba(220,165,185,0.9) 0%, rgba(135,55,90,0.95) 100%),
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M10 10 Q 30 60 90 90' stroke='rgba(255,255,255,0.15)' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    }
+    .theme-black-gold { background: #000000; border: 1px solid #D4AF37; }
+    .theme-black-silver { background: #050505; border: 1px solid #C0C0C0; }
+
+    /* Snap Scroll Containers */
+    .snap-y-mandatory { scroll-snap-type: y mandatory; }
+    .snap-start { scroll-snap-align: start; }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-amber-500 selection:text-black">
+
+  <!-- ==================== 1. SPLASH / GATEKEEPER OVERLAY ==================== -->
+  <div id="splash-gatekeeper" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center p-4">
+    <canvas id="water-canvas" class="absolute inset-0 w-full h-full cursor-pointer z-10"></canvas>
+    
+    <!-- Secret Message Text Overlay -->
+    <div id="splash-text-container" class="relative z-20 pointer-events-none text-center max-w-xl px-6 opacity-0 transition-opacity duration-1000">
+      <h2 class="font-serif-title text-2xl md:text-3xl gold-gradient-text font-bold mb-4">
+        Congratulations on being the first to see the new design
+      </h2>
+      <p class="text-sm md:text-base text-amber-200/90 leading-relaxed font-light">
+        Ultimately, this will be the entry through which people bring you riches and discover that they should have hired you the first time they ever had money.
+      </p>
+    </div>
+
+    <!-- Key Entry Modal (If Key Missing) -->
+    <div id="key-input-card" class="relative z-30 mt-8 bg-zinc-900/90 border border-amber-500/30 p-6 rounded-xl max-w-sm w-full text-center shadow-2xl backdrop-blur-md">
+      <h3 class="font-serif-title text-amber-400 font-semibold mb-2">VIP Access Verification</h3>
+      <p class="text-xs text-zinc-400 mb-4">Enter your invitation key or touch the water canvas to test splash dynamics.</p>
+      <div class="flex gap-2">
+        <input type="text" id="access-key-input" placeholder="Enter key (e.g. DavidRules)" class="w-full bg-black/60 border border-zinc-700 rounded px-3 py-2 text-sm text-amber-300 focus:outline-none focus:border-amber-400" />
+        <button onclick="checkAccessKey()" class="bg-gradient-to-r from-amber-600 to-amber-400 text-black font-bold px-4 py-2 rounded text-sm hover:brightness-110">
+          Enter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN SINGLE-PAGE APP CONTENT ==================== -->
+  <div id="main-site-content" class="hidden">
+    
+    <!-- STICKY TOP BRAND PLATE WITH THEME SWITCHER -->
+    <header class="sticky top-0 z-40 w-full py-3 px-4 flex justify-between items-center bg-black/80 backdrop-blur-md border-b border-amber-500/20">
+      <div id="brand-main-plate" class="theme-rose-marble px-6 py-2 rounded-lg shadow-lg flex items-center gap-3 transition-all duration-500">
+        <h1 id="brand-text" class="font-serif-title font-black text-xl md:text-2xl text-amber-200 tracking-wider">DREEMKLEEN</h1>
+      </div>
+      
+      <!-- Theme Switcher Dropdown -->
+      <div class="relative">
+        <select onchange="changePlateTheme(this.value)" class="bg-zinc-900 border border-amber-500/40 text-amber-300 text-xs rounded px-2 py-1.5 focus:outline-none">
+          <option value="rose-gold">Rose Marble / Gold</option>
+          <option value="black-gold">Black / Gold</option>
+          <option value="black-silver">Black / Silver</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- MAIN CONTAINER: MOBILE SNAP-SCROLL / DESKTOP SPLIT -->
+    <main class="w-full snap-y-mandatory h-[calc(100vh-60px)] overflow-y-auto lg:grid lg:grid-cols-2 lg:gap-6 lg:h-auto lg:p-6">
+      
+      <!-- SCREEN 1: HERO & APPS -->
+      <section class="snap-start min-h-[calc(100vh-60px)] flex flex-col justify-between p-6 bg-cover bg-center relative border-b border-zinc-800" style="background-image: linear-gradient(to bottom, rgba(11,11,14,0.7), #0B0B0E), url('images/skyline-waterfront.jpg');">
+        <div class="pt-4 text-center max-w-md mx-auto">
+          <span class="inline-block border border-amber-500/40 bg-black/60 text-amber-300 text-[10px] tracking-widest uppercase px-3 py-1 rounded-full mb-3">Privé Concierge</span>
+          <p class="font-serif-title text-base md:text-lg italic text-zinc-200 leading-snug">
+            "Our expert professionals know exactly how dirty your dreams are and there are none better to take care of that."
+          </p>
+        </div>
+
+        <div class="space-y-4 max-w-md mx-auto w-full my-auto">
+          <div class="grid grid-cols-2 gap-3">
+            <a href="#booking-section" class="text-center bg-gradient-to-r from-amber-600 to-amber-500 text-black font-bold py-3 px-4 rounded shadow-lg text-xs tracking-wider uppercase hover:brightness-110">
+              Client Services
+            </a>
+            <button onclick="openTourModal()" class="text-center border border-amber-500/50 bg-black/60 text-amber-300 font-bold py-3 px-4 rounded text-xs tracking-wider uppercase hover:bg-amber-500/10">
+              New Client Tour
+            </button>
+          </div>
+
+          <!-- APP STORE LINKS -->
+          <div class="pt-2 flex justify-center gap-3">
+            <img src="images/app-store-badge.png" alt="App Store" class="h-9 object-contain cursor-pointer" onclick="alert('iOS App launch pending key verification.')" />
+            <img src="images/google-play-badge.png" alt="Google Play" class="h-9 object-contain cursor-pointer" onclick="alert('Android App launch pending key verification.')" />
+          </div>
+        </div>
+
+        <div class="text-center pb-4 text-xs text-amber-400/80 animate-pulse">
+          ↓ Scroll Down for Transformations
+        </div>
+      </section>
+
+      <!-- SCREEN 2: STORYBOARD SLIDESHOW -->
+      <section class="snap-start min-h-[calc(100vh-60px)] flex flex-col justify-center p-6 bg-zinc-950 border-b border-zinc-800 relative">
+        <h3 class="font-serif-title text-center text-amber-400 text-sm tracking-widest uppercase mb-4">Transformation Showcase</h3>
+        
+        <div class="relative w-full max-w-md mx-auto aspect-[9/16] max-h-[60vh] bg-black rounded-xl overflow-hidden border border-zinc-800 shadow-2xl">
+          <img id="slideshow-image" src="images/slideshow1.jpg" alt="Story Slide" class="w-full h-full object-cover transition-all duration-500" />
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">
+            <p id="slideshow-caption" class="text-xs text-zinc-300 font-medium text-center">Slide 1: The Gathering</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-between items-center max-w-md mx-auto w-full mt-4">
+          <button onclick="prevSlide()" class="bg-zinc-900 border border-zinc-700 text-amber-400 px-4 py-2 rounded text-xs font-bold">← Prev</button>
+          <span id="slide-indicator" class="text-xs text-zinc-500">1 / 7</span>
+          <button onclick="nextSlide()" class="bg-zinc-900 border border-zinc-700 text-amber-400 px-4 py-2 rounded text-xs font-bold">Next →</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: CLIENT APPLICATION FORM -->
+      <section id="booking-section" class="snap-start min-h-[calc(100vh-60px)] flex flex-col justify-center p-6 bg-black">
+        <div class="max-w-md mx-auto w-full border border-amber-500/20 bg-zinc-950 p-5 rounded-2xl shadow-2xl">
+          <h3 class="font-serif-title text-amber-400 text-lg font-bold text-center mb-1">Client Application Intake</h3>
+          <p class="text-[11px] text-zinc-400 text-center mb-4">Appointments are strictly limited. Complete details to proceed.</p>
+
+          <form id="intake-form" onsubmit="handleFormSubmit(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" required placeholder="First Name" class="bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded p-2.5 focus:border-amber-500 focus:outline-none" />
+              <input type="text" required placeholder="Last Name" class="bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded p-2.5 focus:border-amber-500 focus:outline-none" />
+            </div>
+
+            <input type="email" required placeholder="Email Address" class="w-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded p-2.5 focus:border-amber-500 focus:outline-none" />
+            <input type="tel" required placeholder="Phone Number" class="w-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded p-2.5 focus:border-amber-500 focus:outline-none" />
+            <input type="text" placeholder="Referral Code (Optional)" class="w-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded p-2.5 focus:border-amber-500 focus:outline-none" />
+
+            <!-- Address Section -->
+            <input type="text" required placeholder="Street Address" class="w-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded p-2.5 focus:border-amber-500 focus:outline-none" />
+            <p class="text-[10px] text-amber-400/90 italic">✓ Notice: Nothing will ever be mailed out by regular mail to your house.</p>
+
+            <div class="grid grid-cols-2 gap-2">
+              <select required class="bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 rounded p-2.5 focus:outline-none">
+                <option value="">Address Type</option>
+                <option value="apartment">Apartment</option>
+                <option value="house">House</option>
+                <option value="vacation">Airbnb / Vacation Rental</option>
+                <option value="other">Other</option>
+              </select>
+              
+              <select required class="bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 rounded p-2.5 focus:outline-none">
+                <option value="">Living Situation</option>
+                <option value="alone">Live Alone</option>
+                <option value="roommates">Roommates</option>
+                <option value="family">Family Home</option>
+                <option value="temp">Temporary Rental</option>
+              </select>
+            </div>
+
+            <!-- Verification Mandatory Checkbox -->
+            <div class="flex items-start gap-2 pt-2">
+              <input type="checkbox" id="terms-check" required onchange="toggleSubmitButton()" class="mt-1 accent-amber-500" />
+              <label for="terms-check" class="text-[10px] text-zinc-400 leading-tight">
+                I understand an email will be sent to pair my phone/email and generate my single-use verification code.
+              </label>
+            </div>
+
+            <button type="submit" id="submit-btn" disabled class="w-full py-3 bg-zinc-800 text-zinc-500 font-bold text-xs uppercase tracking-wider rounded transition-all">
+              Submit Application
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOUR VIDEO MODAL -->
+  <div id="tour-modal" class="fixed inset-0 z-50 bg-black/95 hidden flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl bg-zinc-900 rounded-xl overflow-hidden border border-amber-500/30">
+      <div class="p-3 bg-black flex justify-between items-center border-b border-zinc-800">
+        <span class="text-xs text-amber-400 font-serif-title">DreemKleen VIP Orientation Tour</span>
+        <button onclick="closeTourModal()" class="text-zinc-400 text-sm hover:text-white">✕ Close</button>
+      </div>
+      <div class="aspect-video w-full bg-black flex items-center justify-center">
+        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?controls=1" title="Tour Video" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT & INTERACTIVES -->
+  <script>
+    // Access Control Check
+    const urlParams = new URLSearchParams(window.location.search);
+    const keyParam = urlParams.get('key');
+
+    if (keyParam === 'DavidRules') {
+      unlockSite();
+    }
+
+    function checkAccessKey() {
+      const input = document.getElementById('access-key-input').value;
+      if (input === 'DavidRules') {
+        unlockSite();
+      } else {
+        alert('Invalid access key.');
+      }
+    }
+
+    function unlockSite() {
+      document.getElementById('splash-gatekeeper').classList.add('hidden');
+      document.getElementById('main-site-content').classList.remove('hidden');
+    }
+
+    // Ripple / Text Animation logic
+    setTimeout(() => {
+      const textContainer = document.getElementById('splash-text-container');
+      if (textContainer) textContainer.classList.remove('opacity-0');
+    }, 500);
+
+    // Theme Switcher
+    function changePlateTheme(theme) {
+      const plate = document.getElementById('brand-main-plate');
+      const text = document.getElementById('brand-text');
+      
+      plate.className = 'px-6 py-2 rounded-lg shadow-lg flex items-center gap-3 transition-all duration-500 ';
+      
+      if (theme === 'rose-gold') {
+        plate.classList.add('theme-rose-marble');
+        text.className = 'font-serif-title font-black text-xl md:text-2xl text-amber-200 tracking-wider';
+      } else if (theme === 'black-gold') {
+        plate.classList.add('theme-black-gold');
+        text.className = 'font-serif-title font-black text-xl md:text-2xl text-amber-400 tracking-wider';
+      } else if (theme === 'black-silver') {
+        plate.classList.add('theme-black-silver');
+        text.className = 'font-serif-title font-black text-xl md:text-2xl text-slate-300 tracking-wider';
+      }
+    }
+
+    // Slideshow Logic
+    let currentSlide = 1;
+    const totalSlides = 7;
+    const captions = [
+      "Slide 1: The Gathering - Mess everywhere",
+      "Slide 2: The Departure - Guests leave, panic sets in",
+      "Slide 3: The Distress - Family heading home",
+      "Slide 4: The Solution - DreemKleen On-Demand",
+      "Slide 5: Before & After - Total Room Transformation",
+      "Slide 6: The Clean House Arrival - Shock and Delight",
+      "Slide 7: Schedule Today - Appointments filling fast!"
+    ];
+
+    function updateSlide() {
+      document.getElementById('slideshow-image').src = `images/slideshow${currentSlide}.jpg`;
+      document.getElementById('slideshow-caption').innerText = captions[currentSlide - 1];
+      document.getElementById('slide-indicator').innerText = `${currentSlide} / ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      currentSlide = currentSlide < totalSlides ? currentSlide + 1 : 1;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      currentSlide = currentSlide > 1 ? currentSlide - 1 : totalSlides;
+      updateSlide();
+    }
+
+    // Form logic
+    function toggleSubmitButton() {
+      const check = document.getElementById('terms-check');
+      const btn = document.getElementById('submit-btn');
+      if (check.checked) {
+        btn.disabled = false;
+        btn.className = "w-full py-3 bg-gradient-to-r from-amber-600 to-amber-400 text-black font-bold text-xs uppercase tracking-wider rounded shadow-lg hover:brightness-110 cursor-pointer";
+      } else {
+        btn.disabled = true;
+        btn.className = "w-full py-3 bg-zinc-800 text-zinc-500 font-bold text-xs uppercase tracking-wider rounded transition-all";
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert("In the next 5 minutes, you should expect to see your verification email. Once it arrives, verify within 30 minutes or you will need to re-submit.");
+    }
+
+    // Modal controls
+    function openTourModal() { document.getElementById('tour-modal').classList.remove('hidden'); }
+    function closeTourModal() { document.getElementById('tour-modal').classList.add('hidden'); }
+  </script>
+</body>
+</html>
